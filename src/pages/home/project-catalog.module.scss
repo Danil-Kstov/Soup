@@ -1,0 +1,121 @@
+.catalog {
+    padding-block-start: clamp(2.5rem, 5vw, var(--space-12));
+}
+
+.catalogHeading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
+    margin-block-end: var(--space-4);
+
+    h2 {
+        margin: 0;
+        font-size: clamp(1.875rem, 3.3vw, 2.75rem);
+        font-weight: 500;
+        letter-spacing: -.04em;
+        scroll-margin-block-start: var(--space-8);
+
+        span {
+            display: inline-block;
+            color: var(--muted);
+            font-size: .875rem;
+            font-weight: 400;
+            letter-spacing: 0;
+            vertical-align: middle;
+        }
+    }
+}
+
+.projects {
+    display: grid;
+    border-block-start: 1px solid var(--border);
+}
+
+.emptyCatalog {
+    margin-block: var(--space-6);
+    color: var(--muted);
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: var(--space-3);
+
+    label {
+        display: grid;
+        min-inline-size: 0;
+        gap: var(--space-1);
+        color: var(--muted);
+        font-size: .875rem;
+    }
+
+    input,
+    select {
+        min-inline-size: 0;
+        inline-size: 100%;
+        min-block-size: 2.25rem;
+        padding-inline: var(--space-3);
+        border: 1px solid var(--control-border);
+        border-radius: .625rem;
+        background: var(--surface);
+        color: var(--text);
+        font: inherit;
+        font-size: .875rem;
+
+        &:focus-visible {
+            border-color: var(--accent);
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+    }
+
+    select {
+        text-overflow: ellipsis;
+    }
+
+    button {
+        min-block-size: 2.25rem;
+        justify-content: center;
+    }
+}
+
+.search {
+    grid-column: 1 / -1;
+}
+
+.resultCount {
+    margin-block: var(--space-3);
+    color: var(--muted);
+    font-size: .875rem;
+
+    &:empty {
+        margin: 0;
+    }
+}
+
+@media (min-width: 48rem) {
+    .filters {
+        display: flex;
+        flex-wrap: wrap;
+        flex: 0 1 auto;
+        min-inline-size: 0;
+        margin-inline-start: auto;
+
+        label {
+            inline-size: 7rem;
+        }
+
+        .search {
+            inline-size: 10rem;
+        }
+    }
+}
+
+@media (max-width: 47.999rem) {
+    .filters {
+        inline-size: 100%;
+    }
+}

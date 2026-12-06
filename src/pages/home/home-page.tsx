@@ -1,6 +1,6 @@
 import {useSite} from '../../entities/site/site-provider';
 import {paragraphs} from '../../entities/site/normalize';
-import {ProjectRow} from '../../entities/site/project-row';
+import {ProjectCatalog} from './project-catalog';
 import {primaryProjectLink, setupGuideLink} from '../../entities/site/primary-link';
 import {ProjectStatus} from '../../entities/site/project-status';
 import {InstallCommand} from '../../features/copy-install/install-command';
@@ -17,7 +17,6 @@ import styles from './home.module.scss';
 export function HomePage() {
     const {company, projects} = useSite();
     const [introduction] = company.about ? paragraphs(company.about) : [];
-    const projectsById = new Map(projects.map((project) => [project.id, project]));
     const trainingProject = projects.find((project) => project.install && project.tags.some((tag) => tag.toLowerCase() === 'fine-tuning'));
     const spotlight = projects.find((project) => project.featured) ?? projects[0];
     const spotlightAction = spotlight ? primaryProjectLink(spotlight.links) : undefined;
@@ -120,30 +119,7 @@ export function HomePage() {
 
             <ProjectJourney/>
 
-            <section className={`container ${styles.catalog}`} aria-labelledby="projects-title">
-                <div className={styles.catalogHeading}>
-                    <div>
-                        <h2 id="projects-title" tabIndex={-1}>Our projects <span>({projects.length})</span></h2>
-                    </div>
-                </div>
-
-                <div className={styles.projects}>
-                    {projects.length === 0 && <p className={styles.emptyCatalog}>No projects to display.</p>}
-
-                    {projects.map((project) => (
-                        <ProjectRow
-                            key={project.id}
-                            project={project}
-                            parentProject={project.parent ? projectsById.get(project.parent) : undefined}
-                            relatedProjects={(project.relations ?? []).flatMap((relation) => {
-                                const target = projectsById.get(relation.project);
-
-                                return target && target.id !== project.id ? [{label: relation.label, project: target}] : [];
-                            })}
-                        />
-                    ))}
-                </div>
-            </section>
+            <ProjectCatalog projects={projects}/>
         </>
     );
 }

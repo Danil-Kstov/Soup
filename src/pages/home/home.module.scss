@@ -188,41 +188,6 @@
     }
 }
 
-.catalog {
-    padding-block-start: clamp(2.5rem, 5vw, var(--space-12));
-}
-
-.catalogHeading {
-    margin-block-end: var(--space-6);
-
-    h2 {
-        margin: 0;
-        font-size: clamp(1.875rem, 3.3vw, 2.75rem);
-        font-weight: 500;
-        letter-spacing: -.04em;
-        scroll-margin-block-start: var(--space-8);
-
-        span {
-            display: inline-block;
-            color: var(--muted);
-            font-size: .875rem;
-            font-weight: 400;
-            letter-spacing: 0;
-            vertical-align: middle;
-        }
-    }
-}
-
-.projects {
-    display: grid;
-    border-block-start: 1px solid var(--border);
-}
-
-.emptyCatalog {
-    margin-block: var(--space-6);
-    color: var(--muted);
-}
-
 @keyframes introductionArrive {
     from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
