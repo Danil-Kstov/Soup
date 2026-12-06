@@ -1,0 +1,120 @@
+$dark-primary-orange: #e99a6a;
+$light-control-beige: #f4e2d4;
+
+:root {
+    color-scheme: dark;
+    --background: #090b0e;
+    --surface: #101419;
+    --surface-secondary: #0c1014;
+    --dotted-surface:
+        radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 65%),
+        radial-gradient(circle, color-mix(in srgb, var(--muted) 23%, transparent) .6px, transparent .9px) center / 16px 16px,
+        var(--surface-secondary);
+    --card: #14191f;
+    --border: #272d34;
+    --text: #ededed;
+    --heading: #e7e2da;
+    --muted: #a9adb3;
+    --brand: #c0512d;
+    --accent: #f0ad7b;
+    --on-brand: #ffffff;
+    --badge-blue: #8cbeff;
+    --badge-green: #8ed6ac;
+    --hero-heading: #e7e2da;
+    --hero-text: #ededed;
+    --hero-muted: #b9b7b5;
+    --hero-accent: #f0ad7b;
+    --hero-background: #090b0e;
+    --hero-artwork:
+        linear-gradient(0deg, #090b0e, transparent 40%),
+        linear-gradient(90deg, rgb(9 11 14 / 94%) 5%, rgb(9 11 14 / 65%) 55%, rgb(9 11 14 / 45%)),
+        url('/images/background.jpg');
+    --hero-artwork-position: center, center, 65% center;
+    --spotlight-background: linear-gradient(145deg, rgb(27 32 39 / 98%), rgb(12 16 21 / 98%));
+    --spotlight-border: #48515a;
+    --spotlight-command-background: #080c10;
+    --control-background: linear-gradient(145deg, #222932, #171c23);
+    --control-hover: #303943;
+    --control-border: #68727f;
+    --control-text: #e7e2da;
+    --control-shadow: inset 0 1px 0 rgb(255 255 255 / 8%), 0 3px 8px rgb(0 0 0 / 20%);
+    --primary-background: linear-gradient(120deg, #f7cca5, #{$dark-primary-orange} 70%, #e48858);
+    --primary-hover: linear-gradient(120deg, #ffddbc, #f2ac7c 70%, #ed9864);
+    --primary-border: #f3b58d;
+    --primary-text: #25150e;
+    --primary-edge: #8c482b;
+    --primary-icon: rgb(65 36 25 / 10%);
+    --primary-highlight: rgb(255 255 255 / 45%);
+    --action-icon-pressed-color: var(--primary-edge);
+    --action-icon-pressed-background: #{$light-control-beige};
+    --secondary-icon-pressed-color: var(--primary-text);
+    --secondary-icon-pressed-background: color-mix(in srgb, var(--accent) 64%, var(--control-hover));
+    --step-surface: linear-gradient(135deg, #181c21, #101419);
+    --step-border: #494039;
+    --space-1: .25rem;
+    --space-2: .5rem;
+    --space-3: .75rem;
+    --space-4: 1rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --content-width: 75rem;
+    --page-gutter: clamp(1.25rem, 5vw, 4rem);
+}
+
+@mixin light-theme {
+    color-scheme: light;
+    --background: #f6f6f5;
+    --surface: #ffffff;
+    --surface-secondary: #f1f1ef;
+    --card: #ffffff;
+    --border: #d9d9d6;
+    --text: #141414;
+    --heading: #141414;
+    --muted: #4a4a4a;
+    --accent: #984323;
+    --badge-blue: #24569a;
+    --badge-green: #246442;
+    --hero-heading: #26282c;
+    --hero-text: #303238;
+    --hero-muted: #55565b;
+    --hero-accent: #984323;
+    --hero-background: var(--background);
+    --hero-artwork:
+        linear-gradient(0deg, var(--background), transparent 30%, transparent 70%, var(--background)),
+        radial-gradient(ellipse at 76% 45%, rgb(244 178 130 / 28%), transparent 65%),
+        linear-gradient(90deg, var(--background) 5%, rgb(246 246 245 / 98%) 35%, rgb(246 246 245 / 80%) 70%, rgb(246 246 245 / 88%)),
+        url('/images/background.jpg');
+    --hero-artwork-position: center, center, center, 65% center;
+    --spotlight-background: #ffffff;
+    --spotlight-border: #d9d9d6;
+    --spotlight-command-background: #f6f6f5;
+    --control-background: linear-gradient(145deg, #ffffff, #faf3ed);
+    --control-hover: #{$light-control-beige};
+    --control-border: #977b6c;
+    --control-text: #38291f;
+    --control-shadow: inset 0 1px 0 #ffffff, 0 2px 5px rgb(86 48 25 / 9%);
+    --primary-background: linear-gradient(120deg, #c0512d, #a63d1c);
+    --primary-hover: linear-gradient(120deg, #aa4020, #8f3015);
+    --primary-border: #8f361c;
+    --primary-text: #fffaf6;
+    --primary-edge: #74311f;
+    --primary-icon: rgb(255 255 255 / 13%);
+    --primary-highlight: rgb(255 255 255 / 24%);
+    --action-icon-pressed-background: #{$dark-primary-orange};
+    --secondary-icon-pressed-color: var(--action-icon-pressed-color);
+    --secondary-icon-pressed-background: var(--action-icon-pressed-background);
+    --step-surface: linear-gradient(135deg, #fffaf6, #ffffff);
+    --step-border: #c7ac9b;
+}
+
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme='dark']) {
+        @include light-theme;
+    }
+}
+
+:root[data-theme='light'] {
+    @include light-theme;
+}
