@@ -1,5 +1,7 @@
 # Company project site
 
+[Live demo on Vercel](https://soup-site-woad.vercel.app/)
+
 Requires Node.js 22.12+ or a current supported LTS release.
 
 Install with `npm ci`. Start locally with `npm run dev`.
@@ -20,6 +22,6 @@ A root Error Boundary shows a reload action if rendering fails. Loading announce
 
 ## Design notes
 
-The site is for people discovering the company, including readers without an ML background. The home page puts the company introduction first and gives each project a summary, audience and availability label. Project pages keep installation, technical details and resources together for readers who want to go further.
+I designed the site to be easy to understand for people who are unfamiliar with IT. The home page puts the company introduction first and gives each project a summary, audience and availability label. Project pages keep installation, technical details and resources together for readers who want to go further.
 
-AI assisted with implementation, design iterations and release checks. Next, I would watch first-time readers describe the projects in their own words and use their answers to refine the visual hierarchy.
+AI assisted with implementation, design iterations and release checks. Next, I would refine the mobile catalog layout and check the complete keyboard navigation flow.
